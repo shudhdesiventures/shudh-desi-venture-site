@@ -6,7 +6,7 @@ const path = Astro.url.pathname;
 <header class="site-header">
   <div class="shell header-inner">
     <a class="brand" href="/" aria-label={`${site.name} home`}>
-      <span class="brand-mark" aria-hidden="true"><span>शु</span></span>
+      <img class="brand-logo" src="/images/sdv-logo.webp" width="44" height="44" alt="" />
       <span class="brand-copy">
         <span class="brand-hindi">{site.hindiName}</span>
         <span class="brand-english">VENTURE</span>
@@ -17,7 +17,7 @@ const path = Astro.url.pathname;
       <a href="/#occasions">Gifting moments</a>
       <a href="/#about">Our approach</a>
     </nav>
-    <a class="header-cta" href="https://wa.me/919654333056?text=Hello%20Shudh%20Desi%20Venture%2C%20I%27d%20like%20to%20discuss%20corporate%20gifting." target="_blank" rel="noreferrer">
+    <a class="header-cta" href={`https://wa.me/${site.phoneDigits}?text=${encodeURIComponent('Hello Shudh Desi Venture, I’d like to discuss corporate gifting.')}`} target="_blank" rel="noreferrer">
       Let’s talk <span aria-hidden="true">↗</span>
     </a>
   </div>
@@ -27,7 +27,7 @@ const path = Astro.url.pathname;
   .site-header { position: relative; z-index: 2; border-bottom: 1px solid var(--line); background: var(--paper); }
   .header-inner { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
   .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
-  .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--green); border-radius: 50%; color: var(--green); font-family: var(--serif); font-size: 1.1rem; }
+  .brand-logo { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
   .brand-copy { display: grid; gap: 1px; }
   .brand-hindi { font-size: 1.04rem; font-weight: 700; letter-spacing: .01em; }
   .brand-english { color: var(--green); font-size: .59rem; font-weight: 700; letter-spacing: .25em; }

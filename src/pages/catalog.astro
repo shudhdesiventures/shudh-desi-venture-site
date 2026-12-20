@@ -1,31 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import CatalogExplorer from '../components/CatalogExplorer';
-import { offerings } from '../data/offerings';
+import { categories, productCount } from '../data/categories';
 import { site } from '../data/site';
 ---
 
-<BaseLayout title={`The collection | ${site.name}`} description="Explore corporate gifting categories from Shudh Desi Venture: festive hampers, team kits and branded merchandise." canonicalPath="/catalog/">
+<BaseLayout title={`The collection | ${site.name}`} description={`Explore ${productCount} corporate gifting products across gift sets, diaries, drinkware, jute folders, keychains and laptop bags.`} canonicalPath="/catalog/">
   <section class="catalog-hero">
     <div class="shell catalog-hero-inner">
-      <div>
-        <span class="eyebrow">The collection</span>
-        <h1>Start with a moment.<br /><em>Make it memorable.</em></h1>
-      </div>
-      <p>Explore gifting directions for your people, your clients and the occasions worth celebrating. Every enquiry starts with a conversation.</p>
+      <div><span class="eyebrow">The collection</span><h1>Useful gifts.<br /><em>Made personal.</em></h1></div>
+      <p>Browse our current product collections. Add your logo, select the finishing and packaging, then enquire about the right fit for your team or clients.</p>
     </div>
   </section>
   <section class="catalog-section">
     <div class="shell">
-      <CatalogExplorer offerings={offerings} phoneDigits={site.phoneDigits} client:idle />
+      <div class="collection-grid">
+        {categories.map((category) => <a class="collection-card" href={`/catalog/${category.id}/`}>
+          <img src={category.cover} alt={category.coverAlt} width="720" height="540" loading="lazy" decoding="async" />
+          <div class="collection-copy"><span class="eyebrow">{category.products.length} products</span><h2>{category.title}</h2><p>{category.description}</p><span class="collection-link">Explore collection <span aria-hidden="true">↗</span></span></div>
+        </a>)}
+      </div>
+      <p class="catalog-footnote">Product colours and available styles may vary between batches. Share your quantity and brief for current options.</p>
     </div>
   </section>
-  <section class="catalog-bottom">
-    <div class="shell catalog-bottom-inner">
-      <div><span class="eyebrow">Made around your brief</span><h2>Have something<br />specific in mind?</h2></div>
-      <a class="button" href={`https://wa.me/${site.phoneDigits}?text=${encodeURIComponent('Hello Shudh Desi Venture, I have a corporate gifting brief to discuss.')}`} target="_blank" rel="noreferrer">Tell us what you need <span class="button-arrow" aria-hidden="true">↗</span></a>
-    </div>
-  </section>
+  <section class="catalog-bottom"><div class="shell catalog-bottom-inner"><div><span class="eyebrow">Made around your brief</span><h2>Have something<br />specific in mind?</h2></div><a class="button" href="/#enquire">Send an enquiry <span class="button-arrow" aria-hidden="true">↗</span></a></div></section>
 </BaseLayout>
 
 <style>
@@ -35,13 +32,21 @@ import { site } from '../data/site';
   .catalog-hero h1 em { color: var(--green); font-weight: 400; }
   .catalog-hero-inner > p { max-width: 360px; margin: 0 0 7px; color: var(--muted); font-size: .9rem; line-height: 1.75; }
   .catalog-section { padding-block: 56px 84px; }
+  .collection-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+  .collection-card { overflow: hidden; border: 1px solid rgba(24,33,29,.12); background: #fffefa; color: inherit; text-decoration: none; }
+  .collection-card > img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #ece9df; transition: transform .3s ease; }
+  .collection-card:hover > img { transform: scale(1.025); }
+  .collection-copy { padding: 22px; }
+  .collection-copy .eyebrow { font-size: .62rem; }
+  .collection-copy h2 { margin: 9px 0; font: 400 1.65rem/1.1 var(--serif); }
+  .collection-copy p { min-height: 75px; margin: 0 0 18px; color: var(--muted); font-size: .78rem; line-height: 1.65; }
+  .collection-link { color: var(--green); font-size: .76rem; font-weight: 700; }
+  .collection-link > span { margin-left: 8px; }
+  .catalog-footnote { margin: 24px 0 0; color: var(--muted); font: italic 1.1rem var(--serif); }
   .catalog-bottom { padding-block: 66px; background: #eeeadd; }
   .catalog-bottom-inner { display: flex; justify-content: space-between; align-items: center; gap: 28px; }
   .catalog-bottom h2 { margin: 14px 0 0; font: 400 clamp(2.4rem, 4vw, 3.8rem)/.98 var(--serif); letter-spacing: -.05em; }
-  @media (max-width: 700px) {
-    .catalog-hero { padding: 58px 0 45px; }
-    .catalog-hero-inner, .catalog-bottom-inner { align-items: start; flex-direction: column; gap: 22px; }
-    .catalog-hero h1 { font-size: clamp(2.8rem, 13vw, 4.5rem); }
-    .catalog-section { padding-block: 36px 58px; }
-  }
+  @media (max-width: 900px) { .collection-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  @media (max-width: 700px) { .catalog-hero { padding: 58px 0 45px; } .catalog-hero-inner,.catalog-bottom-inner { align-items: start; flex-direction: column; gap: 22px; } .catalog-hero h1 { font-size: clamp(2.8rem,13vw,4.5rem); } .catalog-section { padding-block: 36px 58px; } }
+  @media (max-width: 540px) { .collection-grid { grid-template-columns: 1fr; } }
 </style>

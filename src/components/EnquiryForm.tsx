@@ -78,7 +78,7 @@ export default function EnquiryForm() {
             <a className="button" href={`https://wa.me/${site.phoneDigits}?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer">Continue in WhatsApp <span aria-hidden="true">↗</span></a>
             <a className="email-action" href={emailDraft}>Continue in email <span aria-hidden="true">↗</span></a>
           </div>
-          <small>The email address is a temporary placeholder and will be replaced before launch.</small>
+          <small>Email enquiry will be addressed to {site.email}.</small>
         </div>
       )}
       <style>{`

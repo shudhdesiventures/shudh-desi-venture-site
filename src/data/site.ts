@@ -3,11 +3,10 @@ export const site = {
   hindiName: 'शुद्ध देसी',
   phoneDisplay: '+91 96543 33056',
   phoneDigits: '919654333056',
-  // Temporary placeholder — replace before launch.
-  email: 'hello@example.com',
-  location: 'Kalkaji, New Delhi',
+  email: 'tusharmidha.05@gmail.com',
+  location: 'M-25, Upper Ground Floor, Kalkaji, New Delhi – 110019',
   description:
-    'Thoughtful corporate gifts and promotional merchandise, branded your way.',
+    'Corporate gift sets, bags, drinkware and branded merchandise for teams, clients and festive occasions.',
 };
 
 // Festival dates can move each year. Add the next year's date window here

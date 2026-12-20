@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import OfferingCard from '../components/OfferingCard.astro';
-import OfferingArtwork from '../components/OfferingArtwork.astro';
 import EnquiryForm from '../components/EnquiryForm';
 import { getCampaign, site } from '../data/site';
 import { offerings } from '../data/offerings';
@@ -24,16 +23,9 @@ const campaignClass = `seasonal--${campaign.id}`;
         </div>
         <div class="hero-note"><span class="note-rule"></span><span>Thoughtful gifting, rooted in India.</span></div>
       </div>
-      <div class="hero-art seasonal-art" aria-label="Illustrative festive gift boxes">
-        <div class="art-frame"></div>
+      <div class="hero-art seasonal-art">
+        <img class="hero-product" src="/images/combo/onboarding-gift-set.webp" alt="A coordinated Shudh Desi Venture corporate onboarding gift set" width="1100" height="825" fetchpriority="high" />
         <span class="art-caption">A thoughtful gesture<br />goes a long way.</span>
-        <span class="art-disc art-disc--one"></span>
-        <span class="art-disc art-disc--two"></span>
-        <span class="art-sprig sprig-one">✳</span>
-        <span class="art-sprig sprig-two">✳</span>
-        <div class="hero-gift hero-gift--back"><i></i><b></b></div>
-        <div class="hero-gift hero-gift--front"><i></i><b></b></div>
-        <div class="hero-seal">SDV</div>
       </div>
     </div>
     <div class="hero-bottom shell"><span>For teams</span><span>For clients</span><span>For every occasion</span></div>
@@ -63,7 +55,7 @@ const campaignClass = `seasonal--${campaign.id}`;
 
   <section class="brand-story">
     <div class="shell story-grid">
-      <div class="story-art"><OfferingArtwork type="client" /><span class="story-stamp">Made<br />thoughtful</span></div>
+      <div class="story-art"><img src="/images/combo/3-in-1-gift-set-diary-metal-pen-bottle.webp" alt="A branded diary, metal pen and bottle gift set" width="1100" height="825" loading="lazy" decoding="async" /><span class="story-stamp">Made<br />thoughtful</span></div>
       <div class="story-copy">
         <span class="eyebrow">Personal by design</span>
         <h2>Your brand belongs<br />in every detail.</h2>
@@ -115,7 +107,9 @@ const campaignClass = `seasonal--${campaign.id}`;
   .text-link:hover { text-decoration: underline; text-underline-offset: 5px; }
   .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 46px; color: #74776e; font: italic .92rem var(--serif); }
   .note-rule { width: 32px; height: 1px; background: var(--clay); }
-  .seasonal-art { position: relative; min-height: 430px; overflow: hidden; background: var(--campaign-soft); }
+  .seasonal-art { position: relative; min-height: 430px; overflow: hidden; background: #e8e1d1; }
+  .hero-product { display: block; width: 100%; height: 100%; min-height: 430px; object-fit: cover; }
+  .seasonal-art::after { position: absolute; inset: 0; border: 16px solid rgba(255,255,255,.18); content: ''; pointer-events: none; }
   .seasonal--diwali .seasonal-art { --campaign: #a66b2b; --campaign-soft: #ead9b7; }
   .seasonal--diwali .seasonal-art::before, .seasonal--diwali .seasonal-art::after { border-color: rgba(153,103,43,.22); }
   .seasonal--diwali .art-sprig { color: #b17a32; }
@@ -124,10 +118,9 @@ const campaignClass = `seasonal--${campaign.id}`;
   .seasonal--diwali .hero-gift--front b { border-color: #e5c77d; }
   .seasonal--diwali .hero-seal { border-color: rgba(140,86,39,.6); color: #80501f; }
   .seasonal--diwali .art-caption { color: #68401f; }
-  .seasonal-art::before { position: absolute; top: -36%; left: 30%; width: 90%; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.64); border-radius: 50%; content: ''; }
-  .seasonal-art::after { position: absolute; right: -20%; bottom: -56%; width: 110%; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.57); border-radius: 50%; content: ''; }
+  .seasonal-art::before { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20,30,22,.28), transparent 45%); content: ''; pointer-events: none; }
   .art-frame { position: absolute; inset: 24px; border: 1px solid rgba(255,255,255,.58); }
-  .art-caption { position: absolute; z-index: 2; top: 12%; left: 10%; color: var(--green-dark); font: italic 1.1rem/1.3 var(--serif); }
+  .art-caption { position: absolute; z-index: 2; bottom: 11%; left: 9%; color: white; text-shadow: 0 1px 8px rgba(0,0,0,.28); font: italic 1.25rem/1.3 var(--serif); }
   .art-disc { position: absolute; border: 1px solid rgba(255,255,255,.75); border-radius: 50%; }
   .art-disc--one { right: 9%; top: 12%; width: 38px; aspect-ratio: 1; }
   .art-disc--two { left: 10%; bottom: 13%; width: 12px; aspect-ratio: 1; background: rgba(255,255,255,.6); }
@@ -149,12 +142,12 @@ const campaignClass = `seasonal--${campaign.id}`;
   .intro-grid p { max-width: 730px; margin: 0; font: 400 clamp(1.35rem, 2.4vw, 2.2rem)/1.25 var(--serif); letter-spacing: -.025em; }
   .intro-grid p em { color: var(--green); }
   .intro-mark { color: var(--clay); font-size: 2rem; }
-  .offerings-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .offerings-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .collection-link-wrap { margin-top: 29px; text-align: right; }
   .brand-story { padding-block: 95px; background: #eeeadd; }
   .story-grid { display: grid; grid-template-columns: 1fr .85fr; align-items: center; gap: clamp(50px, 10vw, 140px); }
   .story-art { position: relative; }
-  .story-art .artwork { min-height: 410px; }
+  .story-art > img { display: block; width: 100%; min-height: 410px; aspect-ratio: 4 / 3; object-fit: cover; }
   .story-stamp { position: absolute; right: -24px; bottom: 30px; display: grid; width: 100px; aspect-ratio: 1; place-content: center; border: 1px solid white; border-radius: 50%; background: var(--green); color: white; font: italic 1rem/1.1 var(--serif); text-align: center; transform: rotate(10deg); }
   .story-copy h2 { margin: 16px 0; font: 400 clamp(2.7rem, 4.8vw, 4.6rem)/.98 var(--serif); letter-spacing: -.055em; }
   .story-copy p { max-width: 490px; margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.8; }
@@ -189,6 +182,7 @@ const campaignClass = `seasonal--${campaign.id}`;
     .hero-copy p { font-size: .9rem; }
     .hero-note { margin-top: 30px; }
     .seasonal-art { min-height: 330px; }
+    .hero-product { min-height: 330px; }
     .hero-gift { width: 140px; height: 108px; }
     .hero-bottom { gap: 10px; font-size: .58rem; letter-spacing: .08em; }
     .intro-grid { grid-template-columns: 1fr auto; gap: 14px; }
@@ -196,7 +190,7 @@ const campaignClass = `seasonal--${campaign.id}`;
     .intro-mark { grid-column: 2; grid-row: 1; }
     .offerings-grid { gap: 12px; }
     .story-grid { grid-template-columns: 1fr; gap: 36px; }
-    .story-art .artwork { min-height: 300px; }
+    .story-art > img { min-height: 300px; }
     .story-stamp { right: 12px; }
     .contact-callout { padding-block: 60px; }
     .callout-inner { align-items: start; flex-direction: column; gap: 30px; }
