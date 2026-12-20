@@ -31,5 +31,8 @@ const { offering, index = 0 } = Astro.props;
   .card-copy p { min-height: 48px; margin: 0 0 22px; color: var(--muted); font-size: .82rem; line-height: 1.6; }
   .card-copy a { display: inline-flex; align-items: center; gap: 9px; color: var(--green); font-size: .76rem; font-weight: 700; text-decoration: none; }
   .card-copy a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  @media (max-width: 700px) { .card-copy { padding: 18px; } }
+  @media (max-width: 700px) {
+    .card-copy { padding: 18px; }
+    .card-image { object-fit: contain; padding: 8px; background: #f1efe8; }
+  }
 </style>

@@ -182,7 +182,7 @@ const campaignClass = `seasonal--${campaign.id}`;
     .hero-copy p { font-size: .9rem; }
     .hero-note { margin-top: 30px; }
     .seasonal-art { min-height: 330px; }
-    .hero-product { min-height: 330px; }
+    .hero-product { height: auto; min-height: 0; aspect-ratio: 4 / 3; object-fit: contain; background: #e8e1d1; }
     .hero-gift { width: 140px; height: 108px; }
     .hero-bottom { gap: 10px; font-size: .58rem; letter-spacing: .08em; }
     .intro-grid { grid-template-columns: 1fr auto; gap: 14px; }
@@ -190,7 +190,7 @@ const campaignClass = `seasonal--${campaign.id}`;
     .intro-mark { grid-column: 2; grid-row: 1; }
     .offerings-grid { gap: 12px; }
     .story-grid { grid-template-columns: 1fr; gap: 36px; }
-    .story-art > img { min-height: 300px; }
+    .story-art > img { min-height: 0; object-fit: contain; background: #f7f5ee; }
     .story-stamp { right: 12px; }
     .contact-callout { padding-block: 60px; }
     .callout-inner { align-items: start; flex-direction: column; gap: 30px; }
