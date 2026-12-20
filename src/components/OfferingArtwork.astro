@@ -1,0 +1,42 @@
+---
+interface Props { type: 'festive' | 'welcome' | 'branded' | 'client'; }
+const { type } = Astro.props;
+---
+
+<div class={`artwork artwork--${type}`} aria-hidden="true">
+  <span class="artwork-orbit artwork-orbit--one"></span>
+  <span class="artwork-orbit artwork-orbit--two"></span>
+  <span class="artwork-seal">SDV</span>
+  <span class="artwork-box artwork-box--back"><i></i></span>
+  <span class="artwork-box artwork-box--front"><i></i></span>
+  <span class="artwork-ribbon"></span>
+  <span class="artwork-spark artwork-spark--one">✳</span>
+  <span class="artwork-spark artwork-spark--two">✳</span>
+</div>
+
+<style>
+  .artwork { position: relative; display: grid; min-height: 270px; overflow: hidden; place-items: center; isolation: isolate; background: #e7e3d4; }
+  .artwork::before { position: absolute; z-index: -1; inset: 15% -10% auto; height: 1px; content: ''; transform: rotate(-27deg); background: rgba(255,255,255,.62); }
+  .artwork::after { position: absolute; z-index: -1; inset: 25% auto auto -14%; width: 60%; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.42); border-radius: 50%; content: ''; }
+  .artwork--festive { background: #e4d7c7; }
+  .artwork--welcome { background: #dce2d5; }
+  .artwork--branded { background: #d8dfdf; }
+  .artwork--client { background: #e8dfd8; }
+  .artwork-orbit { position: absolute; width: 230px; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.64); border-radius: 50%; }
+  .artwork-orbit--one { transform: translate(-20px, -3px); }
+  .artwork-orbit--two { width: 176px; transform: translate(26px, 18px); }
+  .artwork-box { position: absolute; display: block; width: 120px; height: 96px; border: 1px solid rgba(25,61,45,.16); box-shadow: 10px 14px 25px rgba(32,45,35,.1); }
+  .artwork-box::before { position: absolute; top: -15px; left: -1px; width: 120px; height: 16px; content: ''; background: rgba(255,255,255,.54); }
+  .artwork-box i { position: absolute; top: -15px; left: 50%; width: 17px; height: 111px; transform: translateX(-50%); background: rgba(164,111,88,.66); }
+  .artwork-box--back { top: 34%; left: calc(50% - 80px); transform: rotate(-9deg) scale(.77); background: #f1eee3; }
+  .artwork-box--front { top: 44%; left: calc(50% - 40px); transform: rotate(6deg); background: #41694e; }
+  .artwork-box--front i { background: #cda987; }
+  .artwork--welcome .artwork-box--front { background: #d4c5a8; }
+  .artwork--branded .artwork-box--front { background: #57736c; }
+  .artwork--client .artwork-box--front { background: #9c7059; }
+  .artwork-ribbon { position: absolute; top: 41%; left: 50%; width: 52px; height: 26px; border: 4px solid #cda987; border-radius: 50%; transform: translate(-50%, -50%) rotate(15deg); }
+  .artwork-seal { position: absolute; right: 15%; bottom: 16%; display: grid; width: 40px; aspect-ratio: 1; place-items: center; border: 1px solid rgba(25,61,45,.5); border-radius: 50%; color: var(--green-dark); font: 700 .55rem var(--serif); letter-spacing: .08em; }
+  .artwork-spark { position: absolute; color: rgba(255,255,255,.88); font-size: 1.1rem; }
+  .artwork-spark--one { top: 18%; left: 20%; }
+  .artwork-spark--two { right: 18%; top: 29%; font-size: .7rem; }
+</style>
