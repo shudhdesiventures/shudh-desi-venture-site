@@ -6,9 +6,18 @@ const { offering, index = 0 } = Astro.props;
 ---
 
 <article class="offering-card" style={`--card-order: ${index}`}>
-  <a class="card-image-link" href={sitePath(`/catalog/${offering.id}/`)} aria-label={`Explore ${offering.title}`}>
-    <img class="card-image" src={sitePath(offering.image)} alt={offering.alt} width="720" height="540" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
-  </a>
+  <div class="product-carousel" data-product-carousel role="region" aria-roledescription="carousel" aria-label={`${offering.title} product photos`}>
+    <div class="carousel-track" data-carousel-track tabindex="0">
+      {offering.images.map((product, productIndex) => <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label={`${productIndex + 1} of ${offering.images.length}: ${product.title}`}>
+        <img class="card-image" src={sitePath(product.image)} alt={product.alt} width="720" height="540" loading={productIndex === 0 && index === 0 ? 'eager' : 'lazy'} decoding="async" />
+      </div>)}
+    </div>
+    {offering.images.length > 1 && <div class="carousel-controls">
+      <button class="carousel-arrow" type="button" data-carousel-prev aria-label={`Previous ${offering.title} photo`}>←</button>
+      <span class="carousel-count" data-carousel-count aria-live="polite">1 / {offering.images.length}</span>
+      <button class="carousel-arrow" type="button" data-carousel-next aria-label={`Next ${offering.title} photo`}>→</button>
+    </div>}
+  </div>
   <div class="card-copy">
     <div class="card-meta"><span>{offering.category}</span><span>{offering.note}</span></div>
     <h3>{offering.title}</h3>
@@ -19,10 +28,44 @@ const { offering, index = 0 } = Astro.props;
   </div>
 </article>
 
+<script>
+  document.querySelectorAll<HTMLElement>('[data-product-carousel]').forEach((carousel) => {
+    const track = carousel.querySelector<HTMLElement>('[data-carousel-track]');
+    const count = carousel.querySelector<HTMLElement>('[data-carousel-count]');
+    const slides = track?.querySelectorAll<HTMLElement>('.carousel-slide');
+    if (!track || !slides?.length) return;
+
+    const show = (direction: number) => {
+      const current = Math.round(track.scrollLeft / track.clientWidth);
+      const next = (current + direction + slides.length) % slides.length;
+      track.scrollTo({ left: next * track.clientWidth, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+
+    carousel.querySelector('[data-carousel-prev]')?.addEventListener('click', () => show(-1));
+    carousel.querySelector('[data-carousel-next]')?.addEventListener('click', () => show(1));
+    let frame = 0;
+    track.addEventListener('scroll', () => {
+      if (!count) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        count.textContent = `${Math.round(track.scrollLeft / track.clientWidth) + 1} / ${slides.length}`;
+      });
+    }, { passive: true });
+  });
+</script>
+
 <style>
   .offering-card { min-width: 0; overflow: hidden; background: #fffefa; border: 1px solid rgba(24,33,29,.1); }
-  .card-image-link { display: block; overflow: hidden; background: #ece9df; }
+  .product-carousel { position: relative; overflow: hidden; background: #f1efe8; }
+  .carousel-track { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .carousel-track::-webkit-scrollbar { display: none; }
+  .carousel-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
   .card-image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; padding: 10px; background: #f1efe8; }
+  .carousel-controls { position: absolute; right: 11px; bottom: 11px; display: flex; align-items: center; gap: 8px; padding: 5px; border: 1px solid rgba(24,33,29,.1); border-radius: 99px; background: rgba(255,254,250,.94); }
+  .carousel-arrow { display: grid; width: 30px; height: 30px; place-items: center; border: 0; border-radius: 50%; background: var(--green); color: white; cursor: pointer; font-size: .95rem; line-height: 1; }
+  .carousel-arrow:hover { background: var(--green-dark); }
+  .carousel-arrow:focus-visible, .carousel-track:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  .carousel-count { min-width: 36px; color: #47534a; font-size: .65rem; font-variant-numeric: tabular-nums; text-align: center; }
   .card-copy { padding: 22px 22px 24px; }
   .card-meta { display: flex; justify-content: space-between; gap: 10px; color: var(--clay); font-size: .63rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
   .card-meta span:last-child { color: var(--muted); font-weight: 500; letter-spacing: .04em; text-align: right; text-transform: none; }
@@ -30,7 +73,6 @@ const { offering, index = 0 } = Astro.props;
   .card-copy p { min-height: 48px; margin: 0 0 22px; color: var(--muted); font-size: .82rem; line-height: 1.6; }
   .card-copy a { display: inline-flex; align-items: center; gap: 9px; color: var(--green); font-size: .76rem; font-weight: 700; text-decoration: none; }
   .card-copy a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  @media (max-width: 700px) {
-    .card-copy { padding: 18px; }
-  }
+  @media (max-width: 700px) { .card-copy { padding: 18px; } }
+  @media (prefers-reduced-motion: reduce) { .carousel-track { scroll-behavior: auto; } }
 </style>
