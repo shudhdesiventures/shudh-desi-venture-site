@@ -1,21 +1,21 @@
 ---
-import { site } from '../data/site';
+import { site, sitePath } from '../data/site';
 const path = Astro.url.pathname;
 ---
 
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="/" aria-label={`${site.name} home`}>
-      <img class="brand-logo" src="/images/sdv-logo.webp" width="44" height="44" alt="" />
+    <a class="brand" href={sitePath('/')} aria-label={`${site.name} home`}>
+      <img class="brand-logo" src={sitePath('/images/sdv-logo.webp')} width="44" height="44" alt="" />
       <span class="brand-copy">
         <span class="brand-hindi">{site.hindiName}</span>
         <span class="brand-english">VENTURE</span>
       </span>
     </a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="/catalog/" aria-current={path.startsWith('/catalog') ? 'page' : undefined}>The collection</a>
-      <a href="/#occasions">Gifting moments</a>
-      <a href="/#about">Our approach</a>
+      <a href={sitePath('/catalog/')} aria-current={path.startsWith('/catalog') ? 'page' : undefined}>The collection</a>
+      <a href={`${sitePath('/')}#occasions`}>Gifting moments</a>
+      <a href={`${sitePath('/')}#about`}>Our approach</a>
     </nav>
     <a class="header-cta" href={`https://wa.me/${site.phoneDigits}?text=${encodeURIComponent('Hello Shudh Desi Venture, I’d like to discuss corporate gifting.')}`} target="_blank" rel="noreferrer">
       Let’s talk <span aria-hidden="true">↗</span>

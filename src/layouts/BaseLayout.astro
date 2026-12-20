@@ -1,6 +1,7 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { sitePath } from '../data/site';
 import '../styles/global.css';
 
 interface Props {
@@ -10,7 +11,7 @@ interface Props {
 }
 
 const { title, description = 'Thoughtful corporate gifting and branded merchandise from Shudh Desi Venture.', canonicalPath = '/' } = Astro.props;
-const canonical = Astro.site ? new URL(canonicalPath, Astro.site) : undefined;
+const canonical = Astro.site ? new URL(sitePath(canonicalPath), Astro.site) : undefined;
 ---
 
 <!doctype html>

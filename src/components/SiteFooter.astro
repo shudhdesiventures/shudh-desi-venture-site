@@ -1,5 +1,5 @@
 ---
-import { site } from '../data/site';
+import { site, sitePath } from '../data/site';
 ---
 
 <footer class="site-footer">
@@ -18,7 +18,7 @@ import { site } from '../data/site';
   <div class="shell footer-bottom">
     <span>© {new Date().getFullYear()} Shudh Desi Venture</span>
     <span>{site.location}</span>
-    <a href="/catalog/">Explore the collection</a>
+    <a href={sitePath('/catalog/')}>Explore the collection</a>
   </div>
 </footer>
 

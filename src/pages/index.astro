@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import OfferingCard from '../components/OfferingCard.astro';
 import EnquiryForm from '../components/EnquiryForm';
-import { getCampaign, site } from '../data/site';
+import { getCampaign, site, sitePath } from '../data/site';
 import { offerings } from '../data/offerings';
 
 const previewTheme = import.meta.env.DEV ? Astro.url.searchParams.get('theme') ?? undefined : undefined;
@@ -18,13 +18,13 @@ const campaignClass = `seasonal--${campaign.id}`;
         <h1>{campaign.headline}</h1>
         <p>{campaign.description}</p>
         <div class="hero-actions">
-          <a class="button" href="/catalog/">Explore the collection <span class="button-arrow" aria-hidden="true">↗</span></a>
+          <a class="button" href={sitePath('/catalog/')}>Explore the collection <span class="button-arrow" aria-hidden="true">↗</span></a>
           <a class="text-link" href={`https://wa.me/${site.phoneDigits}?text=${encodeURIComponent('Hello Shudh Desi Venture, I’d like to discuss a corporate gifting enquiry.')}`} target="_blank" rel="noreferrer">Talk to us <span aria-hidden="true">↗</span></a>
         </div>
         <div class="hero-note"><span class="note-rule"></span><span>Thoughtful gifting, rooted in India.</span></div>
       </div>
       <div class="hero-art seasonal-art">
-        <img class="hero-product" src="/images/combo/onboarding-gift-set.webp" alt="A coordinated Shudh Desi Venture corporate onboarding gift set" width="1100" height="825" fetchpriority="high" />
+        <img class="hero-product" src={sitePath('/images/combo/onboarding-gift-set.webp')} alt="A coordinated Shudh Desi Venture corporate onboarding gift set" width="1100" height="825" fetchpriority="high" />
         <span class="art-caption">A thoughtful gesture<br />goes a long way.</span>
       </div>
     </div>
@@ -49,13 +49,13 @@ const campaignClass = `seasonal--${campaign.id}`;
       <div class="offerings-grid">
         {offerings.map((offering, index) => <OfferingCard offering={offering} index={index} />)}
       </div>
-      <div class="collection-link-wrap"><a class="text-link" href="/catalog/">See all gifting categories <span aria-hidden="true">↗</span></a></div>
+      <div class="collection-link-wrap"><a class="text-link" href={sitePath('/catalog/')}>See all gifting categories <span aria-hidden="true">↗</span></a></div>
     </div>
   </section>
 
   <section class="brand-story">
     <div class="shell story-grid">
-      <div class="story-art"><img src="/images/combo/3-in-1-gift-set-diary-metal-pen-bottle.webp" alt="A branded diary, metal pen and bottle gift set" width="1100" height="825" loading="lazy" decoding="async" /><span class="story-stamp">Made<br />thoughtful</span></div>
+      <div class="story-art"><img src={sitePath('/images/combo/3-in-1-gift-set-diary-metal-pen-bottle.webp')} alt="A branded diary, metal pen and bottle gift set" width="1100" height="825" loading="lazy" decoding="async" /><span class="story-stamp">Made<br />thoughtful</span></div>
       <div class="story-copy">
         <span class="eyebrow">Personal by design</span>
         <h2>Your brand belongs<br />in every detail.</h2>

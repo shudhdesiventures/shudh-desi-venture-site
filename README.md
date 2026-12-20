@@ -11,6 +11,10 @@ npm run dev
 
 Create the production static site with `npm run build`; Astro writes it to `dist/`.
 
+## GitHub Pages preview
+
+Pushing to `main` runs `.github/workflows/deploy.yml` and publishes the static site at `https://shudhdesiventures.github.io/shudh-desi-venture-site/`. The Pages build uses the repository path; local development continues to run at the root of `localhost:4321`. The custom domain is not configured yet.
+
 ## Update the content
 
 - Edit `src/data/categories.ts` to update category and product copy, photos and enquiry links.

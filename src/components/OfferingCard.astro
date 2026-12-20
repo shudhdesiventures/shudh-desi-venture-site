@@ -1,18 +1,19 @@
 ---
 import type { Offering } from '../data/offerings';
+import { sitePath } from '../data/site';
 interface Props { offering: Offering; index?: number; }
 const { offering, index = 0 } = Astro.props;
 ---
 
 <article class="offering-card" style={`--card-order: ${index}`}>
-  <a class="card-image-link" href={`/catalog/${offering.id}/`} aria-label={`Explore ${offering.title}`}>
-    <img class="card-image" src={offering.image} alt={offering.alt} width="720" height="540" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+  <a class="card-image-link" href={sitePath(`/catalog/${offering.id}/`)} aria-label={`Explore ${offering.title}`}>
+    <img class="card-image" src={sitePath(offering.image)} alt={offering.alt} width="720" height="540" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
   </a>
   <div class="card-copy">
     <div class="card-meta"><span>{offering.category}</span><span>{offering.note}</span></div>
     <h3>{offering.title}</h3>
     <p>{offering.description}</p>
-    <a href={`/catalog/${offering.id}/`}>
+    <a href={sitePath(`/catalog/${offering.id}/`)}>
       View collection <span aria-hidden="true">↗</span>
     </a>
   </div>

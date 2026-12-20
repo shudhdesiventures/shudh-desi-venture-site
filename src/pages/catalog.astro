@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { categories, productCount } from '../data/categories';
-import { site } from '../data/site';
+import { site, sitePath } from '../data/site';
 ---
 
 <BaseLayout title={`The collection | ${site.name}`} description={`Explore ${productCount} corporate gifting products across gift sets, diaries, drinkware, jute folders, keychains and laptop bags.`} canonicalPath="/catalog/">
@@ -14,15 +14,15 @@ import { site } from '../data/site';
   <section class="catalog-section">
     <div class="shell">
       <div class="collection-grid">
-        {categories.map((category) => <a class="collection-card" href={`/catalog/${category.id}/`}>
-          <img src={category.cover} alt={category.coverAlt} width="720" height="540" loading="lazy" decoding="async" />
+        {categories.map((category) => <a class="collection-card" href={sitePath(`/catalog/${category.id}/`)}>
+          <img src={sitePath(category.cover)} alt={category.coverAlt} width="720" height="540" loading="lazy" decoding="async" />
           <div class="collection-copy"><span class="eyebrow">{category.products.length} products</span><h2>{category.title}</h2><p>{category.description}</p><span class="collection-link">Explore collection <span aria-hidden="true">↗</span></span></div>
         </a>)}
       </div>
       <p class="catalog-footnote">Product colours and available styles may vary between batches. Share your quantity and brief for current options.</p>
     </div>
   </section>
-  <section class="catalog-bottom"><div class="shell catalog-bottom-inner"><div><span class="eyebrow">Made around your brief</span><h2>Have something<br />specific in mind?</h2></div><a class="button" href="/#enquire">Send an enquiry <span class="button-arrow" aria-hidden="true">↗</span></a></div></section>
+  <section class="catalog-bottom"><div class="shell catalog-bottom-inner"><div><span class="eyebrow">Made around your brief</span><h2>Have something<br />specific in mind?</h2></div><a class="button" href={`${sitePath('/')}#enquire`}>Send an enquiry <span class="button-arrow" aria-hidden="true">↗</span></a></div></section>
 </BaseLayout>
 
 <style>

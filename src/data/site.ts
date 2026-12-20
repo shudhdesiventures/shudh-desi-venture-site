@@ -9,6 +9,12 @@ export const site = {
     'Corporate gift sets, bags, drinkware and branded merchandise for teams, clients and festive occasions.',
 };
 
+export function sitePath(path: string) {
+  const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+  const relative = path.replace(/^\/+/, '');
+  return relative ? `${base}/${relative}` : `${base}/`;
+}
+
 // Festival dates can move each year. Add the next year's date window here
 // when planning a campaign; the preview can be forced with ?theme=diwali in dev.
 export const seasonalCampaigns = [
