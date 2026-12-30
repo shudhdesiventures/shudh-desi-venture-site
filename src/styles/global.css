@@ -23,7 +23,7 @@ html { scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; }
 button, input, select, textarea { font: inherit; }
 a { color: inherit; }
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
 ::selection { color: white; background: var(--green); }
 
 .shell { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
@@ -67,15 +67,6 @@ img { display: block; max-width: 100%; }
 .button--light { border-color: rgba(255,255,255,.52); background: transparent; color: white; }
 .button--light:hover { background: white; color: var(--green-dark); }
 .button-arrow { font-size: 1.1rem; line-height: 1; }
-
-.seasonal--christmas {
-  --campaign: #aa7254;
-  --campaign-soft: #ead7c5;
-}
-.seasonal--everyday {
-  --campaign: var(--green);
-  --campaign-soft: var(--sage);
-}
 
 .skip-link {
   position: fixed;

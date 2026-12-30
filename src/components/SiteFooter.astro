@@ -16,11 +16,17 @@ import { site, sitePath } from '../data/site';
     </div>
   </div>
   <div class="shell footer-bottom">
-    <span>© {new Date().getFullYear()} Shudh Desi Venture</span>
+    <span>© <span data-year>{new Date().getFullYear()}</span> Shudh Desi Venture</span>
     <span>{site.location}</span>
     <a href={sitePath('/catalog/')}>Explore the collection</a>
   </div>
 </footer>
+
+<script>
+  document.querySelectorAll('[data-year]').forEach((element) => {
+    element.textContent = String(new Date().getFullYear());
+  });
+</script>
 
 <style>
   .site-footer { padding: 56px 0 22px; background: var(--green-dark); color: #f8f5ed; }

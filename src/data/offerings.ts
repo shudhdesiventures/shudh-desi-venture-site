@@ -19,5 +19,7 @@ export const offerings: Offering[] = categories.map((category) => ({
   note: `${category.products.length} styles`,
   image: category.cover,
   alt: category.coverAlt,
-  images: category.products.map((product) => ({ image: product.image, alt: product.alt, title: product.title })),
+  images: category.products
+    .map((product) => ({ image: product.image, alt: product.alt, title: product.title }))
+    .sort((a, b) => Number(b.image === category.homepageImage) - Number(a.image === category.homepageImage)),
 }));

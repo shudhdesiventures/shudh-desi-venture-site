@@ -4,7 +4,7 @@ export const site = {
   phoneDisplay: '+91 96543 33056',
   phoneDigits: '919654333056',
   email: 'tusharmidha.05@gmail.com',
-  location: 'M-25, Upper Ground Floor, Kalkaji, New Delhi – 110019',
+  location: 'Kalkaji, New Delhi',
   description:
     'Corporate gift sets, bags, drinkware and branded merchandise for teams, clients and festive occasions.',
 };

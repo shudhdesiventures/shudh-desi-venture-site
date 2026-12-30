@@ -5,7 +5,7 @@ export default function EnquiryForm() {
   const [message, setMessage] = useState('');
   const [emailDraft, setEmailDraft] = useState('');
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: React.SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const lines = [
@@ -24,7 +24,7 @@ export default function EnquiryForm() {
   }
 
   return (
-    <div className="enquiry-form-wrap">
+    <div className={message ? 'enquiry-form-wrap has-result' : 'enquiry-form-wrap'}>
       <form className="enquiry-form" onSubmit={handleSubmit}>
         <label>
           <span>Your name <b>*</b></span>
@@ -82,7 +82,8 @@ export default function EnquiryForm() {
         </div>
       )}
       <style>{`
-        .enquiry-form-wrap { display: grid; grid-template-columns: minmax(0,1fr) minmax(230px,.7fr); gap: 28px; align-items: start; }
+        .enquiry-form-wrap { display: grid; grid-template-columns: minmax(0,1fr); gap: 28px; align-items: start; }
+        .enquiry-form-wrap.has-result { grid-template-columns: minmax(0,1fr) minmax(230px,.7fr); }
         .enquiry-form { display: grid; gap: 17px; }
         .enquiry-form label { display: grid; gap: 8px; color: #465149; font-size: .73rem; font-weight: 650; }
         .enquiry-form label b { color: #a46f58; }
@@ -99,7 +100,7 @@ export default function EnquiryForm() {
         .email-action { color: #24583f; font-size: .75rem; font-weight: 700; text-decoration: none; }
         .email-action:hover { text-decoration: underline; text-underline-offset: 4px; }
         .form-result small { display: block; margin-top: 20px; color: #74776e; font-size: .63rem; line-height: 1.5; }
-        @media (max-width: 760px) { .enquiry-form-wrap { grid-template-columns: 1fr; } .form-result { position: static; } }
+        @media (max-width: 760px) { .enquiry-form-wrap.has-result { grid-template-columns: 1fr; } .form-result { position: static; } }
         @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
       `}</style>
     </div>

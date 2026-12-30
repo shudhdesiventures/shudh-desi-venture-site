@@ -6,6 +6,8 @@ export type ProductCategory = {
   description: string;
   cover: string;
   coverAlt: string;
+  // Product photo shown first in this collection's homepage carousel.
+  homepageImage?: string;
   products: Product[];
 };
 
@@ -18,6 +20,7 @@ export const categories: ProductCategory[] = [
     id: 'gift-sets', title: 'Corporate gift sets', eyebrow: 'Ready to make an impression',
     description: 'Coordinated sets for employee welcome kits, client appreciation, events and festive gifting. Ask us about custom combinations and branded packaging.',
     cover: '/images/combo/onboarding-gift-set.webp', coverAlt: 'Black corporate onboarding gift set with coordinated accessories',
+    homepageImage: '/images/combo/2-in-1-corporate-gift-set.webp',
     products: [
       item('Onboarding Gift Set', '/images/combo/onboarding-gift-set.webp', 'A coordinated welcome gift set for new team members.'),
       item('2 in 1 Corporate Gift Set', '/images/combo/2-in-1-corporate-gift-set.webp', 'A notebook and pen pairing for everyday work.'),
@@ -72,6 +75,7 @@ export const categories: ProductCategory[] = [
     id: 'jute-folders', title: 'Jute folders & bags', eyebrow: 'Natural texture, useful design',
     description: 'Jute folders for conferences and work essentials, alongside a corporate carry bag. Branding can be tailored to your brief.',
     cover: '/images/file-folder/premium-jute-folder.webp', coverAlt: 'Premium jute folders for conferences and events',
+    homepageImage: '/images/file-folder/jute-file-folders-naturally-styled.webp',
     products: [
       item('Corporate Jute Bag', '/images/file-folder/corporate-jute-bag.webp', 'A structured jute carry bag with a front pocket.'),
       item('Jute File Folders', '/images/file-folder/jute-file-folders-naturally-styled.webp', 'Jute folder styles for documents and conference materials.'),
@@ -82,6 +86,7 @@ export const categories: ProductCategory[] = [
     id: 'keychains', title: 'Keychains', eyebrow: 'A small branded detail',
     description: 'Compact everyday accessories that can carry a logo and complement a gift set or welcome kit.',
     cover: '/images/key-chain/leather-keychain.webp', coverAlt: 'Black leather keychain',
+    homepageImage: '/images/key-chain/metal-keychain.webp',
     products: [
       item('Leather Keychain', '/images/key-chain/leather-keychain.webp', 'A stitched leather keychain for everyday carry.'),
       item('Metal Keychain', '/images/key-chain/metal-keychain.webp', 'A metal keychain with a clean face for a logo.'),

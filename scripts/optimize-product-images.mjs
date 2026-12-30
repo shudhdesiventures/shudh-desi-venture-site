@@ -2,7 +2,11 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const source = process.argv[2] ?? '/Users/sheetu/Downloads/Website Design';
+const source = process.argv[2];
+if (!source) {
+  console.error('Usage: npm run optimize-images -- <source-folder>');
+  process.exit(1);
+}
 const output = path.resolve('public/images');
 
 function slug(value) {

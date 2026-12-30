@@ -2,21 +2,25 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import OfferingCard from '../components/OfferingCard.astro';
 import EnquiryForm from '../components/EnquiryForm';
-import { getCampaign, site, sitePath } from '../data/site';
+import { defaultCampaign, site, sitePath } from '../data/site';
 import { offerings } from '../data/offerings';
 
-const previewTheme = import.meta.env.DEV ? Astro.url.searchParams.get('theme') ?? undefined : undefined;
-const campaign = getCampaign(new Date(), previewTheme);
-const campaignClass = `seasonal--${campaign.id}`;
+const approachSteps = [
+  { title: 'Understand Your Needs', text: 'We understand your brand, occasion, budget, and gifting objectives to recommend the perfect solutions.' },
+  { title: 'Curate Thoughtfully', text: "We carefully select premium, unique, and meaningful gifts that reflect your brand's values." },
+  { title: 'Personalize Every Detail', text: "From customized packaging to branded merchandise, we ensure every gift carries your brand's identity." },
+  { title: 'Deliver with Excellence', text: 'We focus on quality assurance, seamless coordination, and timely delivery for a hassle-free experience.' },
+  { title: 'Create Lasting Impressions', text: 'We help transform thoughtful gifts into meaningful connections with employees, clients, and business partners.' },
+];
 ---
 
 <BaseLayout title={`${site.name} | Corporate gifting, considered`} description={site.description}>
-  <section class={`hero ${campaignClass}`}>
+  <section class={`hero seasonal--${defaultCampaign.id}`} data-campaign-hero>
     <div class="shell hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">{campaign.label}</span>
-        <h1>{campaign.headline}</h1>
-        <p>{campaign.description}</p>
+        <span class="eyebrow" data-campaign="label">{defaultCampaign.label}</span>
+        <h1 data-campaign="headline">{defaultCampaign.headline}</h1>
+        <p data-campaign="description">{defaultCampaign.description}</p>
         <div class="hero-actions">
           <a class="button" href={sitePath('/catalog/')}>Explore the collection <span class="button-arrow" aria-hidden="true">↗</span></a>
           <a class="text-link" href={`https://wa.me/${site.phoneDigits}?text=${encodeURIComponent('Hello Shudh Desi Venture, I’d like to discuss a corporate gifting enquiry.')}`} target="_blank" rel="noreferrer">Talk to us <span aria-hidden="true">↗</span></a>
@@ -29,14 +33,6 @@ const campaignClass = `seasonal--${campaign.id}`;
       </div>
     </div>
     <div class="hero-bottom shell"><span>For teams</span><span>For clients</span><span>For every occasion</span></div>
-  </section>
-
-  <section class="intro-band" id="about">
-    <div class="shell intro-grid">
-      <span class="eyebrow">A good gift says a lot</span>
-      <p>Bring your people closer with gifts that feel <em>personal, useful and unmistakably yours.</em></p>
-      <span class="intro-mark" aria-hidden="true">✳</span>
-    </div>
   </section>
 
   <section class="section" id="occasions">
@@ -53,9 +49,31 @@ const campaignClass = `seasonal--${campaign.id}`;
     </div>
   </section>
 
+  <section class="philosophy" id="about">
+    <div class="shell philosophy-grid">
+      <div class="philosophy-intro">
+        <h2>Our philosophy</h2>
+        <p class="philosophy-lead">At Shudh Desi Venture, we believe corporate gifting is more than exchanging gifts. It's about expressing appreciation, strengthening relationships, and creating lasting impressions.</p>
+        <p>Our approach combines creativity, quality, and personalization to deliver memorable gifting experiences.</p>
+        <p class="philosophy-tagline">Bring your people closer with gifts that feel <em>personal, useful and unmistakably yours.</em></p>
+      </div>
+      <ol class="philosophy-steps">
+        {approachSteps.map((step, index) => (
+          <li>
+            <span class="philosophy-number" aria-hidden="true">{index + 1}</span>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
   <section class="brand-story">
     <div class="shell story-grid">
-      <div class="story-art"><img src={sitePath('/images/combo/3-in-1-gift-set-diary-metal-pen-bottle.webp')} alt="A branded diary, metal pen and bottle gift set" width="1100" height="825" loading="lazy" decoding="async" /><span class="story-stamp">Made<br />thoughtful</span></div>
+      <div class="story-art"><img src={sitePath('/images/combo/prime-executive-3-in-1-gift-set-orange.webp')} alt="An orange diary, pen and tumbler gift set in a black box" width="1100" height="825" loading="lazy" decoding="async" /><span class="story-stamp">Made<br />thoughtful</span></div>
       <div class="story-copy">
         <span class="eyebrow">Personal by design</span>
         <h2>Your brand belongs<br />in every detail.</h2>
@@ -91,6 +109,22 @@ const campaignClass = `seasonal--${campaign.id}`;
   </section>
 </BaseLayout>
 
+<script>
+  // Chosen in the browser so campaigns start and end without a new deploy.
+  import { defaultCampaign, getCampaign } from '../data/site';
+
+  const hero = document.querySelector<HTMLElement>('[data-campaign-hero]');
+  const previewId = import.meta.env.DEV ? new URLSearchParams(window.location.search).get('theme') ?? undefined : undefined;
+  const campaign = getCampaign(new Date(), previewId);
+
+  if (hero && campaign.id !== defaultCampaign.id) {
+    hero.classList.replace(`seasonal--${defaultCampaign.id}`, `seasonal--${campaign.id}`);
+    hero.querySelectorAll<HTMLElement>('[data-campaign]').forEach((element) => {
+      element.textContent = campaign[element.dataset.campaign as 'label' | 'headline' | 'description'];
+    });
+  }
+</script>
+
 <style>
   .hero { position: relative; overflow: hidden; padding: 78px 0 0; background: #f2efe5; }
   .hero.seasonal--diwali { background: #f3eddf; }
@@ -110,38 +144,24 @@ const campaignClass = `seasonal--${campaign.id}`;
   .seasonal-art { position: relative; min-height: 430px; overflow: hidden; background: #e8e1d1; }
   .hero-product { display: block; width: 100%; height: 100%; min-height: 430px; object-fit: contain; padding: 10px; background: #e8e1d1; }
   .seasonal-art::after { position: absolute; inset: 0; border: 16px solid rgba(255,255,255,.18); content: ''; pointer-events: none; }
-  .seasonal--diwali .seasonal-art { --campaign: #a66b2b; --campaign-soft: #ead9b7; }
   .seasonal--diwali .seasonal-art::before, .seasonal--diwali .seasonal-art::after { border-color: rgba(153,103,43,.22); }
-  .seasonal--diwali .art-sprig { color: #b17a32; }
-  .seasonal--diwali .hero-gift--front { background: #8d5534; }
-  .seasonal--diwali .hero-gift--front i { background: #e0b75f; }
-  .seasonal--diwali .hero-gift--front b { border-color: #e5c77d; }
-  .seasonal--diwali .hero-seal { border-color: rgba(140,86,39,.6); color: #80501f; }
   .seasonal--diwali .art-caption { color: #68401f; }
   .seasonal-art::before { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20,30,22,.28), transparent 45%); content: ''; pointer-events: none; }
-  .art-frame { position: absolute; inset: 24px; border: 1px solid rgba(255,255,255,.58); }
   .art-caption { position: absolute; z-index: 2; bottom: 11%; left: 9%; color: white; text-shadow: 0 1px 8px rgba(0,0,0,.28); font: italic 1.25rem/1.3 var(--serif); }
-  .art-disc { position: absolute; border: 1px solid rgba(255,255,255,.75); border-radius: 50%; }
-  .art-disc--one { right: 9%; top: 12%; width: 38px; aspect-ratio: 1; }
-  .art-disc--two { left: 10%; bottom: 13%; width: 12px; aspect-ratio: 1; background: rgba(255,255,255,.6); }
-  .art-sprig { position: absolute; z-index: 1; color: rgba(255,255,255,.86); }
-  .sprig-one { top: 28%; left: 20%; font-size: 1.5rem; }
-  .sprig-two { right: 18%; bottom: 24%; font-size: .8rem; }
-  .hero-gift { position: absolute; z-index: 1; width: 176px; height: 136px; border: 1px solid rgba(25,61,45,.14); box-shadow: 16px 22px 38px rgba(40,50,40,.13); }
-  .hero-gift::before { position: absolute; top: -23px; left: -1px; width: calc(100% + 2px); height: 24px; content: ''; background: rgba(255,255,255,.58); }
-  .hero-gift i { position: absolute; top: -23px; left: 50%; width: 23px; height: calc(100% + 23px); transform: translateX(-50%); background: rgba(164,111,88,.68); }
-  .hero-gift b { position: absolute; top: -39px; left: 50%; width: 55px; height: 30px; border: 6px solid #bf9976; border-radius: 50%; transform: translateX(-50%) rotate(10deg); }
-  .hero-gift--back { top: 35%; left: 30%; transform: rotate(-9deg) scale(.79); background: #f7f5ed; }
-  .hero-gift--front { top: 43%; left: 43%; transform: rotate(6deg); background: #41694e; }
-  .hero-gift--front i { background: #cda987; }
-  .hero-gift--front b { border-color: #dfc4a7; }
-  .hero-seal { position: absolute; z-index: 2; right: 13%; bottom: 14%; display: grid; width: 54px; aspect-ratio: 1; place-items: center; border: 1px solid rgba(25,61,45,.55); border-radius: 50%; color: var(--green-dark); font: 700 .68rem var(--serif); letter-spacing: .1em; }
   .hero-bottom { display: flex; justify-content: space-between; padding-block: 18px; border-top: 1px solid var(--line); color: #72766e; font-size: .7rem; letter-spacing: .13em; text-transform: uppercase; }
-  .intro-band { padding-block: 52px; border-bottom: 1px solid var(--line); background: #fffefa; }
-  .intro-grid { display: grid; grid-template-columns: 1fr 2.2fr auto; align-items: center; gap: 36px; }
-  .intro-grid p { max-width: 730px; margin: 0; font: 400 clamp(1.35rem, 2.4vw, 2.2rem)/1.25 var(--serif); letter-spacing: -.025em; }
-  .intro-grid p em { color: var(--green); }
-  .intro-mark { color: var(--clay); font-size: 2rem; }
+  .philosophy { padding-block: 92px; border-bottom: 1px solid var(--line); background: #fffefa; }
+  .philosophy-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: start; gap: clamp(40px, 8vw, 100px); }
+  .philosophy-intro h2 { margin: 0 0 22px; font: 400 clamp(2.6rem, 4.7vw, 4.3rem)/.98 var(--serif); letter-spacing: -.055em; }
+  .philosophy-intro p { max-width: 430px; margin: 0 0 16px; color: var(--muted); font-size: .9rem; line-height: 1.8; }
+  .philosophy-intro .philosophy-lead { color: var(--ink); font: 400 clamp(1.25rem, 1.9vw, 1.6rem)/1.45 var(--serif); }
+  .philosophy-intro .philosophy-tagline { margin: 32px 0 0; padding-top: 28px; border-top: 2px solid var(--clay); color: var(--ink); font: 400 clamp(1.35rem, 2.4vw, 2.2rem)/1.25 var(--serif); letter-spacing: -.025em; }
+  .philosophy-tagline em { color: var(--green); }
+  .philosophy-steps { margin: 0; padding: 0; list-style: none; }
+  .philosophy-steps li { display: grid; grid-template-columns: 44px 1fr; gap: 20px; padding-block: 24px; border-top: 1px solid var(--line); }
+  .philosophy-steps li:last-child { border-bottom: 1px solid var(--line); }
+  .philosophy-number { display: grid; width: 44px; aspect-ratio: 1; place-items: center; border-radius: 50%; background: var(--green); color: white; font: 400 1.15rem var(--serif); }
+  .philosophy-steps h3 { margin: 0 0 7px; font: 400 1.45rem/1.2 var(--serif); letter-spacing: -.02em; }
+  .philosophy-steps p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.7; }
   .offerings-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .collection-link-wrap { margin-top: 29px; text-align: right; }
   .brand-story { padding-block: 95px; background: #eeeadd; }
@@ -183,11 +203,9 @@ const campaignClass = `seasonal--${campaign.id}`;
     .hero-note { margin-top: 30px; }
     .seasonal-art { min-height: 330px; }
     .hero-product { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
-    .hero-gift { width: 140px; height: 108px; }
     .hero-bottom { gap: 10px; font-size: .58rem; letter-spacing: .08em; }
-    .intro-grid { grid-template-columns: 1fr auto; gap: 14px; }
-    .intro-grid p { grid-column: 1 / -1; grid-row: 2; }
-    .intro-mark { grid-column: 2; grid-row: 1; }
+    .philosophy { padding-block: 64px; }
+    .philosophy-grid { grid-template-columns: 1fr; gap: 28px; }
     .offerings-grid { gap: 12px; }
     .story-grid { grid-template-columns: 1fr; gap: 36px; }
     .story-art > img { min-height: 0; }
@@ -200,7 +218,6 @@ const campaignClass = `seasonal--${campaign.id}`;
   }
   @media (max-width: 460px) {
     .offerings-grid { grid-template-columns: 1fr; }
-    .offerings-grid :global(.artwork) { min-height: 230px; }
     .hero-actions { gap: 18px; }
     .hero-actions .button { min-height: 48px; padding-inline: 16px; }
   }

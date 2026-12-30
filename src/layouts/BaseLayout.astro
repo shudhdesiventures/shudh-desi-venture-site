@@ -1,17 +1,20 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { sitePath } from '../data/site';
+import { site, sitePath } from '../data/site';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description?: string;
   canonicalPath?: string;
+  noindex?: boolean;
 }
 
-const { title, description = 'Thoughtful corporate gifting and branded merchandise from Shudh Desi Venture.', canonicalPath = '/' } = Astro.props;
-const canonical = Astro.site ? new URL(sitePath(canonicalPath), Astro.site) : undefined;
+const { title, description = 'Thoughtful corporate gifting and branded merchandise from Shudh Desi Venture.', canonicalPath = '/', noindex = false } = Astro.props;
+const absoluteUrl = (path: string) => new URL(sitePath(path), Astro.site).href;
+const canonical = Astro.site && !noindex ? absoluteUrl(canonicalPath) : undefined;
+const shareImage = Astro.site ? absoluteUrl('/images/og-share.jpg') : undefined;
 ---
 
 <!doctype html>
@@ -21,7 +24,25 @@ const canonical = Astro.site ? new URL(sitePath(canonicalPath), Astro.site) : un
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f7f5ee" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/png" href={sitePath('/favicon.png')} />
+    <link rel="apple-touch-icon" href={sitePath('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={sitePath('/sitemap-index.xml')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {shareImage && (
+      <Fragment>
+        <meta property="og:image" content={shareImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Shudh Desi Venture logo beside a corporate gift set" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Fragment>
+    )}
     <title>{title}</title>
     <slot name="head" />
   </head>
